@@ -51,6 +51,9 @@
         <ImageButton android:id="@+id/compactResetButton" android:layout_width="48dp" android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_reset"
             android:tint="@color/control_icon" android:enabled="false" android:contentDescription="@string/reset_position" />
+        <ImageButton android:id="@+id/compactLoadMidiButton" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_load_midi"
+            android:tint="@color/control_icon" android:contentDescription="@string/load_midi" />
         <TextView android:id="@+id/compactTrackText" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
             android:paddingHorizontal="8dp" android:textSize="14sp" android:textColor="@color/muted" android:maxLines="1"
              android:ellipsize="end" android:text="@string/no_midi" android:visibility="gone" />

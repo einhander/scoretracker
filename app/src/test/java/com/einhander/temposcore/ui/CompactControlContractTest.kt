@@ -27,7 +27,7 @@ class CompactControlContractTest {
             children(find("compactContent")).map { id(it) })
         assertEquals("expandPanelButton", id(children(find("compactPanel")).last()))
         assertEquals("end|center_vertical", find("compactTestControls").getAttributeNS(android, "layout_gravity"))
-        for (name in listOf("compactResetButton", "compactTestPlayPauseButton", "compactTestRestartButton",
+        for (name in listOf("compactResetButton", "compactLoadMidiButton", "compactTestPlayPauseButton", "compactTestRestartButton",
             "expandPanelButton", "tempoDecreaseButton", "tempoIncreaseButton",
             "compactTempoDecreaseButton", "compactTempoIncreaseButton")) {
             assertEquals(name, "48dp", find(name).getAttributeNS(android, "layout_width"))
@@ -42,6 +42,9 @@ class CompactControlContractTest {
             assertTrue(activity.contains("binding.${prefix}IncreaseButton.setOnClickListener(increaseTempo)"))
             assertTrue(activity.contains("binding.${prefix}AdjustmentText.text = label"))
         }
+        assertTrue(activity.contains("val openMidi = View.OnClickListener { openFileBrowser(BrowserMode.MIDI) }"))
+        assertTrue(activity.contains("binding.loadMidiButton.setOnClickListener(openMidi)"))
+        assertTrue(activity.contains("binding.compactLoadMidiButton.setOnClickListener(openMidi)"))
         assertTrue(activity.contains("val decreaseTempo = View.OnClickListener { changeTempoAdjustment(-1) }"))
         assertTrue(activity.contains("val increaseTempo = View.OnClickListener { changeTempoAdjustment(1) }"))
         assertTrue(activity.contains("putInt(KEY_TEMPO_ADJUSTMENT, next).apply()"))

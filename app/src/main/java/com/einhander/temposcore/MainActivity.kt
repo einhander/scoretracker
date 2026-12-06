@@ -242,9 +242,9 @@ class MainActivity : AppCompatActivity(), Choreographer.FrameCallback, TestAudio
         prefs.getString(KEY_SELECTED_MIDI, null)?.let { runCatching { Uri.parse(it) }.getOrNull() }?.let(::loadMidi)
         prefs.getString(KEY_SELECTED_AUDIO, null)?.let { runCatching { Uri.parse(it) }.getOrNull() }?.let(::loadTestAudio)
 
-        binding.loadMidiButton.setOnClickListener {
-            openFileBrowser(BrowserMode.MIDI)
-        }
+        val openMidi = View.OnClickListener { openFileBrowser(BrowserMode.MIDI) }
+        binding.loadMidiButton.setOnClickListener(openMidi)
+        binding.compactLoadMidiButton.setOnClickListener(openMidi)
 
         val listenClick = View.OnClickListener { toggleListening() }
         binding.listenButton.setOnClickListener(listenClick)
@@ -495,6 +495,7 @@ class MainActivity : AppCompatActivity(), Choreographer.FrameCallback, TestAudio
 
     private fun loadMidi(uri: Uri) {
         binding.loadMidiButton.isEnabled = false
+        binding.compactLoadMidiButton.isEnabled = false
         val token = ++midiLoadGeneration
         val weak = WeakReference(this)
         val resolver = applicationContext.contentResolver
@@ -524,6 +525,7 @@ class MainActivity : AppCompatActivity(), Choreographer.FrameCallback, TestAudio
                         Toast.makeText(activity, activity.getString(R.string.midi_error, error.message), Toast.LENGTH_LONG).show()
                     })
                     activity.binding.loadMidiButton.isEnabled = true
+                    activity.binding.compactLoadMidiButton.isEnabled = true
                 }
             }
         }.start()
